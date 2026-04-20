@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- 页面语言设置为中文，方便浏览器和辅助工具识别。 -->
+<html lang="zh-CN">
+<head>
+  <!-- 使用 UTF-8 编码，保证中文正常显示。 -->
+  <meta charset="UTF-8">
+  <!-- 适配移动端视口。 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅游网站注册</title>
+  <!-- 引入注册页面样式。 -->
+  <link rel="stylesheet" href="/register.css">
+</head>
+<body>
+  <!-- 页面主体区域。 -->
+  <main class="page">
+    <!-- 注册表单卡片。 -->
+    <section class="register-card">
+      <h1>旅游网站注册</h1>
+
+      <!-- novalidate 表示禁用浏览器默认校验，统一使用 register.js 中的自定义校验。 -->
+      <form id="registerForm" novalidate>
+        <!-- 账号输入项。 -->
+        <div class="form-row">
+          <label for="username">账号</label>
+          <div class="field-control">
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="账号"
+              autocomplete="username"
+              maxlength="16"
+              aria-describedby="usernameError"
+            >
+            <p class="field-error" id="usernameError"></p>
+          </div>
+        </div>
+
+        <!-- 密码输入项。 -->
+        <div class="form-row">
+          <label for="password">密码</label>
+          <div class="field-control">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="请输入密码"
+              autocomplete="new-password"
+              maxlength="20"
+              aria-describedby="passwordError"
+            >
+            <p class="field-error" id="passwordError"></p>
+          </div>
+        </div>
+
+        <!-- 确认密码输入项，用于检查两次密码是否一致。 -->
+        <div class="form-row">
+          <label for="confirmPassword">重复密码</label>
+          <div class="field-control">
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              placeholder="请再次输入密码"
+              autocomplete="new-password"
+              maxlength="20"
+              aria-describedby="confirmPasswordError"
+            >
+            <p class="field-error" id="confirmPasswordError"></p>
+          </div>
+        </div>
+
+        <!-- 真实姓名输入项。 -->
+        <div class="form-row">
+          <label for="realName">用户姓名</label>
+          <div class="field-control">
+            <input
+              id="realName"
+              name="realName"
+              type="text"
+              placeholder="用户姓名"
+              autocomplete="name"
+              maxlength="4"
+              aria-describedby="realNameError"
+            >
+            <p class="field-error" id="realNameError"></p>
+          </div>
+        </div>
+
+        <!-- 手机号输入项。 -->
+        <div class="form-row">
+          <label for="phone">联系方式</label>
+          <div class="field-control">
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="联系方式"
+              autocomplete="tel"
+              maxlength="11"
+              inputmode="numeric"
+              aria-describedby="phoneError"
+            >
+            <p class="field-error" id="phoneError"></p>
+          </div>
+        </div>
+
+        <!-- 学号输入项。 -->
+        <div class="form-row">
+          <label for="studentId">学号</label>
+          <div class="field-control">
+            <input
+              id="studentId"
+              name="studentId"
+              type="text"
+              placeholder="8位数字学号"
+              maxlength="8"
+              inputmode="numeric"
+              aria-describedby="studentIdError"
+            >
+            <p class="field-error" id="studentIdError"></p>
+          </div>
+        </div>
+
+        <!-- 邮箱输入项。 -->
+        <div class="form-row">
+          <label for="email">邮箱</label>
+          <div class="field-control">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="邮箱"
+              autocomplete="email"
+              maxlength="100"
+              aria-describedby="emailError"
+            >
+            <p class="field-error" id="emailError"></p>
+          </div>
+        </div>
+
+        <!-- 出生日期输入项，用于计算年龄。 -->
+        <div class="form-row">
+          <label for="birthday">出生日期</label>
+          <div class="field-control">
+            <input id="birthday" name="birthday" type="date" aria-describedby="birthdayError">
+            <p class="field-error" id="birthdayError"></p>
+          </div>
+        </div>
+
+        <!-- 验证码输入项，包含输入框、验证码图片和刷新按钮。 -->
+        <div class="form-row captcha-row">
+          <label for="captchaCode">验证码</label>
+          <div class="field-control">
+            <div class="captcha-wrap">
+              <input
+                id="captchaCode"
+                name="captchaCode"
+                type="text"
+                placeholder="输入验证码"
+                maxlength="4"
+                inputmode="numeric"
+                aria-describedby="captchaCodeError"
+              >
+              <img id="captchaImage" src="" alt="验证码">
+              <button id="refreshCaptcha" type="button">换一张</button>
+            </div>
+            <p class="field-error" id="captchaCodeError"></p>
+          </div>
+        </div>
+
+        <!-- 表单操作按钮。 -->
+        <div class="actions">
+          <button id="submitBtn" type="submit" class="btn btn-primary">注册</button>
+          <button id="resetBtn" type="reset" class="btn btn-ghost">取消</button>
+        </div>
+
+        <!-- 表单提交结果提示。 -->
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 注册成功弹窗。 -->
+  <div id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-card">
+      <h2 id="successTitle">注册成功</h2>
+      <p>你的账号已经创建完成，可以开始使用了。</p>
+      <button id="closeSuccessModal" type="button" class="modal-btn">我知道了</button>
+    </div>
+  </div>
+
+  <!-- 引入注册页面交互脚本。 -->
+  <script src="/register.js"></script>
+</body>
+</html>
