@@ -31,7 +31,7 @@ public class StudentService {
 
     /** BCrypt 密码加密器，用于避免保存明文密码。 */
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-
+g
     /**
      * 注册学生账号。
      * @param request 前端提交的注册表单
